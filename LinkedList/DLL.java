@@ -46,6 +46,29 @@ public class DLL {
             current = current.next;
            }
         }
+
+        public void removeHead(){
+            if(head==null){
+                return;
+            }
+            Node temphead = head;
+            head = head.next;
+            if(head!=null){
+              head.prev= null;
+            }          
+            temphead.next = null;
+        }
+         public void popBack(){
+            if(tail==null){
+                return;
+            }
+            Node temphead = tail;
+            tail = tail.prev;
+            if(tail!=null){
+              tail.next= null;
+            }          
+            temphead.prev = null;
+        }
     } 
 
     public static void main(String... args){
@@ -57,6 +80,10 @@ public class DLL {
         list.addNode(3);
         list.pushBack(4);
         list.pushBack(5);
+        list.removeHead();
+        list.removeHead();
+        list.popBack();
+        list.pushBack(6);
         list.print();
     }
 }
