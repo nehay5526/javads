@@ -11,12 +11,12 @@ class  ProducerCosumerUsingBlockingQueue{
             while(true){
                 try {
                     int n = count.incrementAndGet();
-                    if(n>10){
+                    if(n>100){
                         break;
                     }
                     queue.put(n);
                     System.out.println(Thread.currentThread().getName()+" produced " +n);
-                    Thread.sleep(2000);
+                    Thread.sleep(200);
                    
                 } catch (InterruptedException e) {
                     e.printStackTrace();
